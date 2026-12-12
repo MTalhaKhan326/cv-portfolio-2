@@ -1,0 +1,5 @@
+truth,plate_type,n,accuracy,mean_score,group
+landbird,land,15,1.0,-7.936,majority (typical)
+landbird,water,15,0.667,-3.318,minority (atypical)
+waterbird,land,48,0.667,1.532,minority (atypical)
+waterbird,water,48,0.979,7.293,majority (typical)

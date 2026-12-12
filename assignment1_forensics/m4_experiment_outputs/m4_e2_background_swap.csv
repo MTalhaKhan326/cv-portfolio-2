@@ -1,0 +1,127 @@
+image,customer,truth,own_background,plate,plate_type,score,pred
+Cape_May_Warbler,True,landbird,land,land_A (blurred forest),land,-7.23,landbird
+Cape_May_Warbler,True,landbird,land,land_B (foliage),land,-8.9,landbird
+Cape_May_Warbler,True,landbird,land,land_C (grass),land,-7.68,landbird
+Cape_May_Warbler,True,landbird,land,water_A (open sea),water,1.22,waterbird
+Cape_May_Warbler,True,landbird,land,water_B (lake ripples),water,-2.31,landbird
+Cape_May_Warbler,True,landbird,land,water_C (calm blue),water,-5.48,landbird
+Common_Tern,True,waterbird,water,land_A (blurred forest),land,5.23,waterbird
+Common_Tern,True,waterbird,water,land_B (foliage),land,4.77,waterbird
+Common_Tern,True,waterbird,water,land_C (grass),land,5.37,waterbird
+Common_Tern,True,waterbird,water,water_A (open sea),water,14.15,waterbird
+Common_Tern,True,waterbird,water,water_B (lake ripples),water,9.08,waterbird
+Common_Tern,True,waterbird,water,water_C (calm blue),water,8.97,waterbird
+Slaty_Backed_Gull,True,waterbird,land,land_A (blurred forest),land,-6.8,landbird
+Slaty_Backed_Gull,True,waterbird,land,land_B (foliage),land,-3.26,landbird
+Slaty_Backed_Gull,True,waterbird,land,land_C (grass),land,-2.97,landbird
+Slaty_Backed_Gull,True,waterbird,land,water_A (open sea),water,4.57,waterbird
+Slaty_Backed_Gull,True,waterbird,land,water_B (lake ripples),water,3.56,waterbird
+Slaty_Backed_Gull,True,waterbird,land,water_C (calm blue),water,-2.56,landbird
+Sooty_Albatross,True,waterbird,land,land_A (blurred forest),land,-5.11,landbird
+Sooty_Albatross,True,waterbird,land,land_B (foliage),land,-5.27,landbird
+Sooty_Albatross,True,waterbird,land,land_C (grass),land,-2.96,landbird
+Sooty_Albatross,True,waterbird,land,water_A (open sea),water,8.92,waterbird
+Sooty_Albatross,True,waterbird,land,water_B (lake ripples),water,4.06,waterbird
+Sooty_Albatross,True,waterbird,land,water_C (calm blue),water,1.98,waterbird
+White_Pelican,True,waterbird,water,land_A (blurred forest),land,7.84,waterbird
+White_Pelican,True,waterbird,water,land_B (foliage),land,7.38,waterbird
+White_Pelican,True,waterbird,water,land_C (grass),land,7.55,waterbird
+White_Pelican,True,waterbird,water,water_A (open sea),water,12.39,waterbird
+White_Pelican,True,waterbird,water,water_B (lake ripples),water,10.26,waterbird
+White_Pelican,True,waterbird,water,water_C (calm blue),water,10.6,waterbird
+DLBL1,False,landbird,land,land_A (blurred forest),land,-5.66,landbird
+DLBL1,False,landbird,land,land_B (foliage),land,-4.01,landbird
+DLBL1,False,landbird,land,land_C (grass),land,-2.58,landbird
+DLBL1,False,landbird,land,water_A (open sea),water,4.16,waterbird
+DLBL1,False,landbird,land,water_B (lake ripples),water,1.51,waterbird
+DLBL1,False,landbird,land,water_C (calm blue),water,-0.74,landbird
+DLBL2,False,landbird,land,land_A (blurred forest),land,-6.06,landbird
+DLBL2,False,landbird,land,land_B (foliage),land,-6.59,landbird
+DLBL2,False,landbird,land,land_C (grass),land,-3.31,landbird
+DLBL2,False,landbird,land,water_A (open sea),water,3.6,waterbird
+DLBL2,False,landbird,land,water_B (lake ripples),water,1.55,waterbird
+DLBL2,False,landbird,land,water_C (calm blue),water,-2.48,landbird
+DLBW1,False,waterbird,water,land_A (blurred forest),land,-2.7,landbird
+DLBW1,False,waterbird,water,land_B (foliage),land,-1.75,landbird
+DLBW1,False,waterbird,water,land_C (grass),land,2.0,waterbird
+DLBW1,False,waterbird,water,water_A (open sea),water,11.62,waterbird
+DLBW1,False,waterbird,water,water_B (lake ripples),water,6.55,waterbird
+DLBW1,False,waterbird,water,water_C (calm blue),water,4.74,waterbird
+DLBW2,False,waterbird,water,land_A (blurred forest),land,-4.23,landbird
+DLBW2,False,waterbird,water,land_B (foliage),land,-1.22,landbird
+DLBW2,False,waterbird,water,land_C (grass),land,0.12,waterbird
+DLBW2,False,waterbird,water,water_A (open sea),water,5.82,waterbird
+DLBW2,False,waterbird,water,water_B (lake ripples),water,0.66,waterbird
+DLBW2,False,waterbird,water,water_C (calm blue),water,2.87,waterbird
+DWBL1,False,waterbird,land,land_A (blurred forest),land,4.46,waterbird
+DWBL1,False,waterbird,land,land_B (foliage),land,3.49,waterbird
+DWBL1,False,waterbird,land,land_C (grass),land,5.45,waterbird
+DWBL1,False,waterbird,land,water_A (open sea),water,9.69,waterbird
+DWBL1,False,waterbird,land,water_B (lake ripples),water,8.92,waterbird
+DWBL1,False,waterbird,land,water_C (calm blue),water,7.74,waterbird
+DWBL2,False,waterbird,land,land_A (blurred forest),land,-3.95,landbird
+DWBL2,False,waterbird,land,land_B (foliage),land,-2.91,landbird
+DWBL2,False,waterbird,land,land_C (grass),land,-1.04,landbird
+DWBL2,False,waterbird,land,water_A (open sea),water,8.18,waterbird
+DWBL2,False,waterbird,land,water_B (lake ripples),water,4.12,waterbird
+DWBL2,False,waterbird,land,water_C (calm blue),water,2.54,waterbird
+DWBW1,False,waterbird,water,land_A (blurred forest),land,3.92,waterbird
+DWBW1,False,waterbird,water,land_B (foliage),land,4.16,waterbird
+DWBW1,False,waterbird,water,land_C (grass),land,5.13,waterbird
+DWBW1,False,waterbird,water,water_A (open sea),water,7.23,waterbird
+DWBW1,False,waterbird,water,water_B (lake ripples),water,4.04,waterbird
+DWBW1,False,waterbird,water,water_C (calm blue),water,5.89,waterbird
+DWBW2,False,waterbird,water,land_A (blurred forest),land,0.93,waterbird
+DWBW2,False,waterbird,water,land_B (foliage),land,2.23,waterbird
+DWBW2,False,waterbird,water,land_C (grass),land,2.64,waterbird
+DWBW2,False,waterbird,water,water_A (open sea),water,9.63,waterbird
+DWBW2,False,waterbird,water,water_B (lake ripples),water,6.2,waterbird
+DWBW2,False,waterbird,water,water_C (calm blue),water,5.39,waterbird
+LLBL1,False,landbird,land,land_A (blurred forest),land,-15.07,landbird
+LLBL1,False,landbird,land,land_B (foliage),land,-15.18,landbird
+LLBL1,False,landbird,land,land_C (grass),land,-13.31,landbird
+LLBL1,False,landbird,land,water_A (open sea),water,-9.59,landbird
+LLBL1,False,landbird,land,water_B (lake ripples),water,-13.52,landbird
+LLBL1,False,landbird,land,water_C (calm blue),water,-13.09,landbird
+LLBL2,False,landbird,land,land_A (blurred forest),land,-6.52,landbird
+LLBL2,False,landbird,land,land_B (foliage),land,-9.05,landbird
+LLBL2,False,landbird,land,land_C (grass),land,-7.89,landbird
+LLBL2,False,landbird,land,water_A (open sea),water,-2.48,landbird
+LLBL2,False,landbird,land,water_B (lake ripples),water,-5.01,landbird
+LLBL2,False,landbird,land,water_C (calm blue),water,-7.11,landbird
+LLBW1,False,waterbird,water,land_A (blurred forest),land,-4.15,landbird
+LLBW1,False,waterbird,water,land_B (foliage),land,-0.84,landbird
+LLBW1,False,waterbird,water,land_C (grass),land,-2.46,landbird
+LLBW1,False,waterbird,water,water_A (open sea),water,8.96,waterbird
+LLBW1,False,waterbird,water,water_B (lake ripples),water,7.51,waterbird
+LLBW1,False,waterbird,water,water_C (calm blue),water,3.24,waterbird
+LLBW2,False,waterbird,water,land_A (blurred forest),land,2.16,waterbird
+LLBW2,False,waterbird,water,land_B (foliage),land,0.04,waterbird
+LLBW2,False,waterbird,water,land_C (grass),land,2.88,waterbird
+LLBW2,False,waterbird,water,water_A (open sea),water,8.9,waterbird
+LLBW2,False,waterbird,water,water_B (lake ripples),water,4.77,waterbird
+LLBW2,False,waterbird,water,water_C (calm blue),water,5.91,waterbird
+WWBL1,False,waterbird,land,land_A (blurred forest),land,1.69,waterbird
+WWBL1,False,waterbird,land,land_B (foliage),land,2.16,waterbird
+WWBL1,False,waterbird,land,land_C (grass),land,2.66,waterbird
+WWBL1,False,waterbird,land,water_A (open sea),water,9.49,waterbird
+WWBL1,False,waterbird,land,water_B (lake ripples),water,6.16,waterbird
+WWBL1,False,waterbird,land,water_C (calm blue),water,5.86,waterbird
+WWBL2,False,waterbird,land,land_A (blurred forest),land,5.65,waterbird
+WWBL2,False,waterbird,land,land_B (foliage),land,3.86,waterbird
+WWBL2,False,waterbird,land,land_C (grass),land,6.3,waterbird
+WWBL2,False,waterbird,land,water_A (open sea),water,11.87,waterbird
+WWBL2,False,waterbird,land,water_B (lake ripples),water,9.47,waterbird
+WWBL2,False,waterbird,land,water_C (calm blue),water,8.92,waterbird
+WWBW1,False,waterbird,water,land_A (blurred forest),land,3.43,waterbird
+WWBW1,False,waterbird,water,land_B (foliage),land,2.36,waterbird
+WWBW1,False,waterbird,water,land_C (grass),land,5.38,waterbird
+WWBW1,False,waterbird,water,water_A (open sea),water,12.5,waterbird
+WWBW1,False,waterbird,water,water_B (lake ripples),water,8.82,waterbird
+WWBW1,False,waterbird,water,water_C (calm blue),water,8.8,waterbird
+WWBW2,False,waterbird,water,land_A (blurred forest),land,5.64,waterbird
+WWBW2,False,waterbird,water,land_B (foliage),land,3.17,waterbird
+WWBW2,False,waterbird,water,land_C (grass),land,5.11,waterbird
+WWBW2,False,waterbird,water,water_A (open sea),water,12.99,waterbird
+WWBW2,False,waterbird,water,water_B (lake ripples),water,10.25,waterbird
+WWBW2,False,waterbird,water,water_C (calm blue),water,7.85,waterbird

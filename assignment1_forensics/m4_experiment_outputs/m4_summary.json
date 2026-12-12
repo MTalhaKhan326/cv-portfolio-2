@@ -1,0 +1,61 @@
+{
+  "n_images": 21,
+  "E0_original_accuracy": 0.857,
+  "E0_original_agrees_with_background_class": 0.857,
+  "E1_bird_only_accuracy": 0.762,
+  "E1_background_only_inpaint_agrees_with_original_pred": 0.762,
+  "E1_background_only_grey_agrees_with_original_pred": 0.905,
+  "E1_mean_abs_score_original": 7.214,
+  "E1_mean_abs_score_bird_only": 4.853,
+  "E1_mean_abs_score_background_only": 4.234,
+  "E2_n_composites": 126,
+  "E2_pred_follows_plate_type": 0.659,
+  "E2_accuracy_on_water_plates": 0.905,
+  "E2_accuracy_on_land_plates": 0.746,
+  "E2_mean_score_shift_land_to_water": 5.489,
+  "E2_min_score_shift_land_to_water": 1.317,
+  "E2_birds_with_positive_shift": 21,
+  "E3_flip_rate_at_full_blend": 0.429,
+  "E4_grayscale_accuracy": 0.905,
+  "E4_grayscale_pred_unchanged": 0.952,
+  "E4_mean_abs_score_change": 2.651,
+  "customer_E1_bird_only_accuracy": 0.6,
+  "customer_E1_background_only_agrees_with_original_pred": 1.0,
+  "customer_E2_pred_follows_plate_type": 0.7,
+  "customer_E2_accuracy_on_water_plates": 0.867,
+  "customer_E2_accuracy_on_land_plates": 0.6,
+  "E1_empty_grey_score": -6.8,
+  "E1_background_only_inpaint_equals_background_class": 0.905,
+  "E1_background_only_grey_equals_background_class": 0.952,
+  "E1_bird_evidence_points_to_truth": 0.905,
+  "E2_sign_test_p_one_sided": 4.76837158203125e-07,
+  "E2_group_accuracy": {
+    "landbird on land": 1.0,
+    "landbird on water": 0.667,
+    "waterbird on land": 0.667,
+    "waterbird on water": 0.979
+  },
+  "E2_accuracy_per_plate": {
+    "land_A (blurred forest)": 0.714,
+    "land_B (foliage)": 0.714,
+    "land_C (grass)": 0.81,
+    "water_A (open sea)": 0.857,
+    "water_B (lake ripples)": 0.905,
+    "water_C (calm blue)": 0.952
+  },
+  "E2_mean_score_per_plate": {
+    "land_A (blurred forest)": -1.263,
+    "land_B (foliage)": -1.208,
+    "land_C (grass)": 0.304,
+    "water_A (open sea)": 7.325,
+    "water_B (lake ripples)": 4.126,
+    "water_C (calm blue)": 2.85
+  },
+  "E3_customer_blend_at_first_flip": {
+    "Cape_May_Warbler": 0.8,
+    "Common_Tern": null,
+    "Slaty_Backed_Gull": 0.2,
+    "Sooty_Albatross": 0.4,
+    "White_Pelican": null
+  }
+}
