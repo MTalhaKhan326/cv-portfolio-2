@@ -1,0 +1,157 @@
+{
+  "final_model": "Distilled_w32_60ep + real INT8 (static PTQ, QNNPACK, 128 train images)",
+  "accuracy_fp32": 97.01,
+  "accuracy_int8_real": 96.74,
+  "accuracy_int8_simulated_member1": 96.84,
+  "prediction_flips_fp32_vs_int8": 18,
+  "params": 2801450,
+  "macs_M": 39.42,
+  "ops_M": 78.84,
+  "file_kb": {
+    "FP32": 11089.4,
+    "INT8": 2848.9
+  },
+  "memory_kb": {
+    "FP32": {
+      "weights_kb": 10943.2,
+      "peak_activations_kb": 176.0,
+      "input_kb": 48.0
+    },
+    "INT8": {
+      "weights_kb": 2735.8,
+      "peak_activations_kb": 44.0,
+      "input_kb": 48.0
+    }
+  },
+  "peak_activation_layer": "stem.0",
+  "process_rss_mb": {
+    "FP32": {
+      "python_torch_only": 513.3,
+      "with_model_peak": 549.3
+    },
+    "INT8": {
+      "python_torch_only": 513.3,
+      "with_model_peak": 549.5
+    }
+  },
+  "lean_runtime_onnxruntime_fp32_mb": {
+    "runtime_only": 44.8,
+    "with_model_peak": 93.8
+  },
+  "pi5_latency_estimates_ms": {
+    "spec_ops_over_20gops": 3.94,
+    "scaled_from_host_1thread": 12.53,
+    "scaled_from_host_2threads": 20.38,
+    "scaled_from_member3_laptop": 32.73
+  },
+  "pi5_latency_conservative_ms": 32.73,
+  "host": {
+    "cpu": "x86_64",
+    "cores": 2,
+    "torch": "2.15.0+cu132"
+  },
+  "latency_host_ms": {
+    "1": {
+      "baseline_fp32_224": {
+        "mean": 38.14,
+        "median": 36.34,
+        "p95": 43.52
+      },
+      "final_fp32_64": {
+        "mean": 2.51,
+        "median": 2.49,
+        "p95": 2.62
+      },
+      "final_int8_64": {
+        "mean": 2.11,
+        "median": 2.1,
+        "p95": 2.17
+      }
+    },
+    "2": {
+      "baseline_fp32_224": {
+        "mean": 20.55,
+        "median": 20.55,
+        "p95": 22.02
+      },
+      "final_fp32_64": {
+        "mean": 2.3,
+        "median": 2.3,
+        "p95": 2.47
+      },
+      "final_int8_64": {
+        "mean": 2.71,
+        "median": 2.62,
+        "p95": 3.1
+      }
+    }
+  },
+  "host_effective_gops_from_baseline": 177.6,
+  "max_params_for_max78000_int8": 452608,
+  "param_reduction_needed_for_max78000": 6.2,
+  "devices": [
+    {
+      "device": "MAX78000FTHR",
+      "class": "TinyML MCU + CNN accelerator",
+      "storage_ok": false,
+      "weights_fit_model_memory": false,
+      "weights_vs_limit": 6.4455,
+      "runtime_need_kb": 56.0,
+      "runtime_ram_ok": true,
+      "macs_per_image_M": 39.4225,
+      "mac_budget_at_20fps_M": 50.0,
+      "compute_utilisation_at_20fps": 0.7884,
+      "precision_fp32": false,
+      "precision_int8": false,
+      "precision_note": "FP32 / FP16 / INT8 not supported on the CNN accelerator (sheet)",
+      "latency_spec_ms": 39.4225,
+      "latency_measured_scaled_ms": NaN,
+      "fps_conservative": 25.3662,
+      "meets_20fps": true,
+      "precision_ok": false,
+      "deployable": false
+    },
+    {
+      "device": "Raspberry Pi 5 (8 GB)",
+      "class": "Edge CPU",
+      "storage_ok": true,
+      "weights_fit_model_memory": true,
+      "weights_vs_limit": 0.0003,
+      "runtime_need_kb": 562724.0,
+      "runtime_ram_ok": true,
+      "macs_per_image_M": 39.4225,
+      "mac_budget_at_20fps_M": 500.0,
+      "compute_utilisation_at_20fps": 0.0788,
+      "precision_fp32": true,
+      "precision_int8": "runtime",
+      "precision_note": "FP32 native; INT8 via runtime (e.g. PyTorch QNNPACK, ONNX Runtime, TFLite/XNNPACK)",
+      "latency_spec_ms": 3.9422,
+      "latency_measured_scaled_ms": 32.7278,
+      "fps_conservative": 30.5551,
+      "meets_20fps": true,
+      "precision_ok": true,
+      "deployable": true
+    },
+    {
+      "device": "Jetson Orin Nano Super",
+      "class": "Edge AI GPU",
+      "storage_ok": true,
+      "weights_fit_model_memory": true,
+      "weights_vs_limit": 0.0003,
+      "runtime_need_kb": 562724.0,
+      "runtime_ram_ok": true,
+      "macs_per_image_M": 39.4225,
+      "mac_budget_at_20fps_M": 50000.0,
+      "compute_utilisation_at_20fps": 0.0008,
+      "precision_fp32": true,
+      "precision_int8": true,
+      "precision_note": "FP32, FP16 and INT8 hardware accelerated (TensorRT)",
+      "latency_spec_ms": 0.0394,
+      "latency_measured_scaled_ms": NaN,
+      "fps_conservative": 25366.248,
+      "meets_20fps": true,
+      "precision_ok": true,
+      "deployable": true
+    }
+  ]
+}
