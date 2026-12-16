@@ -39,5 +39,5 @@ I estimated deployment feasibility for the MAX78000, Raspberry Pi 5 and Jetson O
 
 
 - **Member 2, Krish:** baseline evaluation + pruning.
-- **Member 3, Muhammad Talha Khan:** Task 2 measurements, accuracy-efficiency trade-off plot, selection of the final model.
+- **Member 3, Muhammad Talha Khan (Task 2, trade-off analysis):** loaded and measured all compressed models under the same conditions (accuracy on the official test split, parameters, size, MACs with ptflops, CPU latency with batch size 1), built the accuracy–efficiency trade-off plot and Pareto analysis, and selected the final model (distilled student + INT8) with a clear selection rule. Files: `assignment2_compression/m3_load_models.py`, `m3_metrics.py`, `m3_evaluate_all.py`, `m3_tradeoff.py`, `m3_a2_report.md`, `m3_results/`.
 - **Member 4, Areej Anjum (Task 3, edge hardware selection):** real INT8 conversion of the final distilled student (static PTQ, QNNPACK ARM backend, 96.74% test accuracy), measurement of storage, runtime memory, MACs and latency, feasibility check against MAX78000, Raspberry Pi 5 and Jetson Orin Nano Super, and the recommendation of the Raspberry Pi 5. Files: `assignment2_compression/m4_hardware_selection.py`, `m4_a2_hardware_report.md`, `m4_hw_results/`.
