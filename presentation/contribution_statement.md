@@ -6,20 +6,28 @@ Each member was primarily responsible for the tasks below and can explain and de
 
 ### Assignment 1: Model Forensics
 
-- **Member 1, Muhammad Ismail Raza (Task 1):** 
+- **Member 1, Muhammad Ismail Raza (Task 1):**
 
 Inspection and hypotheses
 I worked on Task 1 of Assignment 1. I loaded the biased ResNet-18 checkpoint and ran it on the five customer images. I plotted the raw logits and softmax probabilities for each image, which showed that the model classifies the warbler, tern and pelican correctly and misses the slaty-backed gull and the sooty albatross, both waterbirds, with a waterbird probability of about 0.04 and 0.05.
 I sorted the customer images by background and bird brightness and found that both factors change together in that set. From this I formulated three hypotheses: a background shortcut, biased training and test data, and bird appearance. For each one I stated what it predicts.
 To separate the background and appearance hypotheses, I collected 16 additional images, two for each combination of true class, background and bird brightness. I ran them through the same model and preprocessing, and produced the logit and probability plots, the per-box score table and the factor comparison. In this set, water versus land moved the mean score by 10.95, true class by 6.16 and bird colour by 1.16.
 
-
 Files: `assignment1_forensics/inspection_hypothesis.ipynb`, `assignment1_forensics/images/extra_images/`.
-
 
 - **Member 2, Krish (Task 2, visual XAI):** Grad-CAM on `layer4[-1]` and a pixel-level relevance map for all customer images. Files: `assignment1_forensics/visual_xai.py`, `visual_xai_report.md`, `xai_outputs/`.
 - **Member 3, Muhammad Talha Khan (Task 2, quantitative XAI):** SHAP (GradientExplainer) and bird vs. background evidence shares for SHAP and Grad-CAM. Files: `assignment1_forensics/m3_shap_analysis.py`, `m3_shap_report.md`, `m3_shap_outputs/`.
-- **Member 4, Areej Anjum (Task 2 controlled experiments, Task 3):** input interventions with GrabCut bird masks on 21 images: context ablation (bird only / background only), background swap (126 composites), dose-response blending and a grayscale control; final diagnosis combining the evidence of all members, hypothesis verdicts and the explanation of the high internal accuracy. Files: `assignment1_forensics/m4_controlled_experiments.py`, `m4_report.md`, `task3_diagnosis.md`, `m4_experiment_outputs/`, `presentation/m4_slides_and_notes.md`.
+- **Member 4, Areej Anjum (Task 2 controlled experiments, Task 3):**
+
+**Controlled experiments and final diagnosis**
+
+I worked on the controlled experiments of Task 2 and wrote the final diagnosis for Task 3. Grad-CAM and SHAP show where the model looks, but not whether the background actually causes the decision. So I changed one thing in the input at a time and kept everything else the same.
+
+I cut each bird out with a GrabCut mask, keeping its pixels unchanged, for 21 images (the 5 customer images and our 16 extra images). Then I ran four tests. With the bird removed, the empty background is still classified as its own type in 19 of 21 images. In the background swap, I placed every bird on 3 land and 3 water backgrounds (126 composites): all 21 birds scored higher on water, by 5.5 logits on average, and the gull and albatross become correct on water. In the dose-response blend, the gull flips to the correct class at 20% water texture and the albatross at 40%. In the grayscale control, 20 of 21 predictions stay the same, so the model relies on texture and not only on colour.
+
+For Task 3, I combined the evidence of all four members. H1 (background shortcut) and H2 (biased training data) are supported, and H3 (bird appearance) is not the main cause. The model uses both the bird and the background, and when a waterbird is on land, the background wins. About 95% of the training images have the matching background, which explains the high internal accuracy.
+
+Files: `assignment1_forensics/m4_controlled_experiments.py`, `m4_report.md`, `task3_diagnosis.md`, `m4_experiment_outputs/`.
 
 ### Assignment 2: Efficient Aerial Land-Use Classification
 
@@ -37,7 +45,14 @@ For distillation, I built a width-32 ResNet-18-style student for 64×64 input an
 
 I estimated deployment feasibility for the MAX78000, Raspberry Pi 5 and Jetson Orin Nano from the assignment's design values, saved each model with its config in its own folder.
 
-
 - **Member 2, Krish:** baseline evaluation + pruning.
 - **Member 3, Muhammad Talha Khan (Task 2, trade-off analysis):** loaded and measured all compressed models under the same conditions (accuracy on the official test split, parameters, size, MACs with ptflops, CPU latency with batch size 1), built the accuracy–efficiency trade-off plot and Pareto analysis, and selected the final model (distilled student + INT8) with a clear selection rule. Files: `assignment2_compression/m3_load_models.py`, `m3_metrics.py`, `m3_evaluate_all.py`, `m3_tradeoff.py`, `m3_a2_report.md`, `m3_results/`.
-- **Member 4, Areej Anjum (Task 3, edge hardware selection):** real INT8 conversion of the final distilled student (static PTQ, QNNPACK ARM backend, 96.74% test accuracy), measurement of storage, runtime memory, MACs and latency, feasibility check against MAX78000, Raspberry Pi 5 and Jetson Orin Nano Super, and the recommendation of the Raspberry Pi 5. Files: `assignment2_compression/m4_hardware_selection.py`, `m4_a2_hardware_report.md`, `m4_hw_results/`.
+- **Member 4, Areej Anjum (Task 3, edge hardware selection):**
+
+**Edge hardware selection**
+
+I selected the edge device for our final model. The final model (distilled student + INT8) was only simulated INT8, so its speed had never been measured. To show that the deployment really works, I converted the student into a real INT8 model with static post-training quantization and the QNNPACK backend for ARM processors. It reaches 96.74% test accuracy at 2.78 MB.
+
+I then measured storage, runtime memory, MACs and latency and checked them against the three devices. The MAX78000 is not possible, because our weights are 6.4 times larger than its 442 KB memory. The Raspberry Pi 5 meets every requirement: the runtime needs 94 to 550 MB of its 8 GB, and the worst of four latency estimates is 32.7 ms (31 FPS), under the 50 ms limit. The Jetson Orin Nano Super also works, but our model would use less than 0.1% of it while it draws up to 25 W. I therefore recommend the Raspberry Pi 5, the smallest device that meets every requirement.
+
+Files: `assignment2_compression/m4_hardware_selection.py`, `m4_a2_hardware_report.md`, `m4_hw_results/`.
