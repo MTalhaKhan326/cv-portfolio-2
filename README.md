@@ -9,18 +9,26 @@ THWS · Computer Vision · Prof. Dr. Dominik Seuß
 
 ```
 cv-portfolio-2/
-├── assignment1_forensics/
-│   ├── src/          # Python code for Assignment 1
-│   ├── notebooks/    # Jupyter notebooks for Assignment 1
-│   └── results/      # figures + tables for the slides
-├── assignment2_compression/
-│   ├── src/          # Python code for Assignment 2
-│   ├── notebooks/    # Jupyter notebooks for Assignment 2
-│   └── results/      # figures + tables for the slides
-├── common/           # shared helper code used by both assignments
-├── data/             # datasets (not uploaded to git)
-├── models/           # model weights (not uploaded to git)
-├── presentation/     # slides + contribution statement
+├── assignment1_forensics/                 # Assignment 1: model forensics
+│   ├── images/                            # 5 customer images + 16 extra test images
+│   ├── waterbirds_erm_resnet18_biased.pt  # provided bird model
+│   ├── waterbirds_model.py                # model loading (shared)
+│   ├── inspection_hypothesis.ipynb        # Member 1: inspection + hypotheses
+│   ├── visual_xai.py, xai_outputs/        # Member 2: Grad-CAM + gradient x input
+│   ├── m3_shap_analysis.py, m3_shap_outputs/  # Member 3: SHAP + bird/background evidence
+│   ├── m4_controlled_experiments.py, m4_experiment_outputs/  # Member 4: experiments
+│   ├── task3_diagnosis.md                 # final diagnosis (Task 3)
+│   └── *_report.md                        # one report per member
+├── assignment2_compression/               # Assignment 2: compression + edge deployment
+│   ├── data/eurosat/                      # EuroSAT dataset
+│   ├── eurosat_resnet18_dense_student_checkpoint.pt  # provided baseline (98.44 %)
+│   ├── quantization_and_distilation.ipynb # Member 1: quantization + distillation
+│   ├── pruning.py, structured_pruning.py  # Member 2: unstructured + structured pruning
+│   ├── compressed_models/                 # all compressed models (one folder each)
+│   ├── m3_*.py, m3_results/               # Member 3: measurements, trade-off, final model
+│   ├── m4_hardware_selection.py, m4_hw_results/  # Member 4: real INT8 model + device choice
+│   └── *_report.md                        # reports
+├── presentation/                          # slides + contribution statement
 ├── requirements.txt
 └── README.md
 ```
@@ -33,7 +41,7 @@ cd cv-portfolio-2
 pip install -r requirements.txt
 ```
 
-Put the datasets in `data/` and the model files in `models/` (shared via drive, not git).
+Datasets and model files are stored inside the two assignment folders.
 
 ## Team
 
@@ -59,12 +67,26 @@ Each member was primarily responsible for the tasks below and can explain and de
 
 - **Member 1, Muhammad Ismail Raza:** quantization (+ optional distillation).
 - **Member 2, Krish:** baseline evaluation + pruning.
-- **Member 3, Muhammad Talha Khan:** Task 2 measurements, accuracy-efficiency trade-off plot, selection of the final model.
+- **Member 3, Muhammad Talha Khan (Task 2, trade-off analysis):** loaded and measured all compressed models under the same conditions (accuracy on the official test split, parameters, size, MACs with ptflops, CPU latency with batch size 1), built the accuracy–efficiency trade-off plot and Pareto analysis, and selected the final model (distilled student + INT8) with a clear selection rule. Files: `assignment2_compression/m3_load_models.py`, `m3_metrics.py`, `m3_evaluate_all.py`, `m3_tradeoff.py`, `m3_a2_report.md`, `m3_results/`.
 - **Member 4, Areej Anjum (Task 3, edge hardware selection):** real INT8 conversion of the final distilled student (static PTQ, QNNPACK ARM backend, 96.74% test accuracy), measurement of storage, runtime memory, MACs and latency, feasibility check against MAX78000, Raspberry Pi 5 and Jetson Orin Nano Super, and the recommendation of the Raspberry Pi 5. Files: `assignment2_compression/m4_hardware_selection.py`, `m4_a2_hardware_report.md`, `m4_hw_results/`.
+
+## Reproduce Assignment 1, Member 3
+
+```bash
+cd assignment1_forensics
+python m3_shap_analysis.py   # writes m3_shap_outputs/ (SHAP figures, box check, evidence_shares.csv)
+```
 
 ## Reproduce Assignment 1, Member 4
 
 ```bash
 cd assignment1_forensics
 python m4_controlled_experiments.py   # writes m4_experiment_outputs/ (about 30 s on CPU)
+```
+
+## Reproduce Assignment 2, Member 3
+
+```bash
+python assignment2_compression/m3_evaluate_all.py   # measures all models -> m3_results/all_models.csv (10–20 min on CPU)
+python assignment2_compression/m3_tradeoff.py       # trade-off plots, Pareto analysis, final model selection
 ```
