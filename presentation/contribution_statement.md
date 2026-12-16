@@ -15,8 +15,28 @@ To separate the background and appearance hypotheses, I collected 16 additional 
 
 Files: `assignment1_forensics/inspection_hypothesis.ipynb`, `assignment1_forensics/images/extra_images/`.
 
-- **Member 2, Krish (Task 2, visual XAI):** Grad-CAM on `layer4[-1]` and a pixel-level relevance map for all customer images. Files: `assignment1_forensics/visual_xai.py`, `visual_xai_report.md`, `xai_outputs/`.
-- **Member 3, Muhammad Talha Khan (Task 2, quantitative XAI):** SHAP (GradientExplainer) and bird vs. background evidence shares for SHAP and Grad-CAM. Files: `assignment1_forensics/m3_shap_analysis.py`, `m3_shap_report.md`, `m3_shap_outputs/`.
+- **Member 2, Krish (Task 2, visual XAI):**
+
+**Visual explanations**
+
+I worked on the visual explanations of Task 2. I used Grad-CAM on the last convolutional block (`layer4[-1]`) to show which image regions support the predicted class for all five customer images. Because this map is coarse (7×7), I added a high-resolution gradient×input relevance map, which multiplies the input gradient by the input and sums it over the RGB channels. This is a practical relevance proxy, not exact layer-wise relevance propagation (LRP).
+
+The maps show that the model does not follow a simple bird-versus-no-bird rule. It looks at the bird body in both correct and wrong cases, and for waterbirds the activation also spreads into the surrounding water and background. In the misclassified gull, the strongest activation is on the body and wings while the model still predicts landbird, which shows that bird appearance and context are mixed in the decision.
+
+Files: `assignment1_forensics/visual_xai.py`, `visual_xai_report.md`, `xai_outputs/`.
+
+- **Member 3, Muhammad Talha Khan (Task 2, quantitative XAI):**
+
+**SHAP and bird vs. background evidence**
+
+I worked on the quantitative explanations of Task 2. Grad-CAM shows where the model looks, but not how much each region contributes, so I measured how much of the evidence for each prediction comes from the bird and how much from the background.
+
+I used SHAP with `GradientExplainer` (expected gradients), with our 16 extra images as the reference set and 200 samples per image. DeepExplainer from the course notebook did not work on ResNet-18 because of the in-place addition in its residual blocks. For each customer image, I explained the predicted class, summed the SHAP values over the RGB channels and kept only the positive evidence. I drew a box around each bird and computed the share of the evidence inside and outside the box, and compared it with the bird's share of the image area. I repeated the same measurement on the Grad-CAM maps of Member 2, so that two different methods can be compared.
+
+Both methods agree. For landbird predictions, the background share is about twice as high as for waterbird predictions (SHAP 35–40% vs. 19–20%, Grad-CAM 24–28% vs. 13%). The gull and the albatross, the two misclassified waterbirds, both sit on land, and a large part of the evidence for "landbird" comes from that background. This supports the background-shortcut hypothesis together with the controlled experiments of Member 1 and Member 4.
+
+Files: `assignment1_forensics/m3_shap_analysis.py`, `m3_shap_report.md`, `m3_shap_outputs/`.
+
 - **Member 4, Areej Anjum (Task 2 controlled experiments, Task 3):**
 
 **Controlled experiments and final diagnosis**
@@ -45,8 +65,30 @@ For distillation, I built a width-32 ResNet-18-style student for 64×64 input an
 
 I estimated deployment feasibility for the MAX78000, Raspberry Pi 5 and Jetson Orin Nano from the assignment's design values, saved each model with its config in its own folder.
 
-- **Member 2, Krish:** baseline evaluation + pruning.
-- **Member 3, Muhammad Talha Khan (Task 2, trade-off analysis):** loaded and measured all compressed models under the same conditions (accuracy on the official test split, parameters, size, MACs with ptflops, CPU latency with batch size 1), built the accuracy–efficiency trade-off plot and Pareto analysis, and selected the final model (distilled student + INT8) with a clear selection rule. Files: `assignment2_compression/m3_load_models.py`, `m3_metrics.py`, `m3_evaluate_all.py`, `m3_tradeoff.py`, `m3_a2_report.md`, `m3_results/`.
+- **Member 2, Krish (baseline evaluation and pruning):**
+
+**Unstructured and structured pruning**
+
+I was responsible for pruning the EuroSAT ResNet-18. I first evaluated the baseline (98.44% test accuracy, 11.2 M parameters).
+
+For unstructured pruning, I applied global L1 pruning to all convolution weights and set the smallest 30% to zero. Accuracy stayed almost the same (98.37%, −0.07 points), but the number of parameters, the file size and the MACs did not change, because the zeros are still stored and computed without sparse hardware support.
+
+For structured pruning, I used the Torch-Pruning MagnitudePruner (L2 magnitude importance) to physically remove whole channels, keeping the final classification layer unchanged, with ratios of 30%, 50% and 70%. After each cut, I fine-tuned the model for 5 epochs (learning rate 1e-4). At 70%, accuracy dropped to 7.5% directly after pruning and recovered to 93.21% after fine-tuning. The results were 97.41% (30%), 96.25% (50%) and 93.21% (70%), with about 50%, 73% and 90% fewer MACs. This shows that structured pruning really makes the model smaller and cheaper, but costs more accuracy the more we cut.
+
+Files: `assignment2_compression/pruning.py`, `structured_pruning.py`, `compressed_models/Pruned_global_30/`, `Pruned_structured_30/`, `Pruned_structured_50/`, `Pruned_structured_70/`.
+
+- **Member 3, Muhammad Talha Khan (Task 2, trade-off analysis and final model):**
+
+**Measurement, trade-off analysis and model selection**
+
+I compared all compressed models of Member 1 and Member 2 with the original ResNet-18 and selected the final model. To make the comparison fair, I wrote one loader for every model type, including the structured-pruned models, whose layer sizes I rebuilt from the saved weights, and measured every model under the same conditions: accuracy on the same 4,050-image test split from the checkpoint, number of parameters, file size, MACs per image counted with ptflops (the tool from the course exercise), and CPU latency with batch size 1, 10 warm-up runs, the mean of 100 timed runs and 4 threads, like the four cores of the Raspberry Pi 5.
+
+I then plotted accuracy against MACs and against model size, with the device limits of the MAX78000 (50 MMAC) and the Raspberry Pi 5 (500 MMAC), and found the Pareto-optimal models. The analysis showed that unstructured pruning saves nothing, that quantization reduces memory but not MACs, and that the input resolution matters as much as the number of parameters: the distilled student has the same 2.80 M parameters as the 50% structured-pruned model but needs 12× fewer MACs, because it works on 64×64 instead of 224×224 images.
+
+To choose the final model, I used a simple rule: at most 500 MMAC per image (Raspberry Pi 5 budget), at most 2 points of accuracy loss compared with the baseline, and then the smallest model. Only two models passed. The final model is the distilled 60-epoch student with INT8 quantization (96.84%, about 2.7 MB, 40 MMAC, 46× fewer MACs and about 16× smaller than the baseline), with the FP32 student (97.01%) as the fallback. I also checked that this choice stays the same for any accuracy limit of 1.6 points or more.
+
+Files: `assignment2_compression/m3_load_models.py`, `m3_metrics.py`, `m3_evaluate_all.py`, `m3_tradeoff.py`, `m3_a2_report.md`, `m3_results/`.
+
 - **Member 4, Areej Anjum (Task 3, edge hardware selection):**
 
 **Edge hardware selection**
